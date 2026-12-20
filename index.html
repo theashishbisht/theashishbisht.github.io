@@ -1,26 +1,861 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
-
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#FAF9FD">
     <title>Ashish Bisht | Senior Data Analyst</title>
-    <meta name="description" content="Portfolio of Ashish Bisht, Senior Data Analyst at Naabhik Solutions LLP. SAP FICO, Data Quality & Governance, SQL, Python, Azure." />
-    <meta name="author" content="Ashish Bisht" />
+    <meta name="description" content="Portfolio of Ashish Bisht, Senior Data Analyst at Naabhik Solutions LLP. SAP Master Data Pricing, Data Quality & Governance, SQL, Python, Azure.">
+    <meta name="author" content="Ashish Bisht">
 
-    <meta property="og:title" content="Ashish Bisht | Senior Data Analyst" />
-    <meta property="og:description" content="Portfolio of Ashish Bisht, Senior Data Analyst at Naabhik Solutions LLP. SAP FICO, Data Quality & Governance, SQL, Python, Azure." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://theashishbisht.github.io/" />
+    <!-- Open Graph Metadata -->
+    <meta property="og:title" content="Ashish Bisht | Senior Data Analyst">
+    <meta property="og:description" content="Portfolio of Ashish Bisht, Senior Data Analyst at Naabhik Solutions LLP. SAP Master Data Pricing, Data Quality & Governance, SQL, Python, Azure.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://theashishbisht.github.io/">
 
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Ashish Bisht | Senior Data Analyst" />
-    <meta name="twitter:description" content="Portfolio of Ashish Bisht, Senior Data Analyst at Naabhik Solutions LLP." />
-  </head>
+    <!-- Twitter Card Metadata -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Ashish Bisht | Senior Data Analyst">
+    <meta name="twitter:description" content="Portfolio of Ashish Bisht, Senior Data Analyst at Naabhik Solutions LLP.">
 
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+    <!-- Google Fonts: Plus Jakarta Sans, Inter, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Material 3 Light Theme Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        m3: {
+                            surface: '#FAF9FD',
+                            'surface-container-low': '#F4F3F8',
+                            'surface-container': '#EEEBF3',
+                            'surface-container-high': '#E8E5EE',
+                            'on-surface': '#1A1B20',
+                            'on-surface-variant': '#44464F',
+                            primary: '#3B5BA9',
+                            'on-primary': '#FFFFFF',
+                            'primary-container': '#DAE2FF',
+                            'on-primary-container': '#001849',
+                            secondary: '#575E71',
+                            'secondary-container': '#DBE2F9',
+                            'on-secondary-container': '#141B2C',
+                            tertiary: '#7D5700',
+                            'tertiary-container': '#FFDEA6',
+                            'on-tertiary-container': '#271900',
+                            outline: '#757780',
+                            'outline-variant': '#C5C6D0',
+                        }
+                    },
+                    borderRadius: {
+                        'm3-card': '28px',
+                        'm3-md': '16px',
+                        'm3-sm': '12px',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base Material 3 Light Surface & Typography Smoothing */
+        body {
+            background-color: #FAF9FD;
+            color: #1A1B20;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Material 3 State Layer Hover & Active Effects */
+        .m3-state-layer {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1), background-color 0.2s ease, border-color 0.2s ease;
+        }
+        .m3-state-layer::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-color: currentColor;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+            pointer-events: none;
+        }
+        .m3-state-layer:hover::after {
+            opacity: 0.08;
+        }
+        .m3-state-layer:active::after {
+            opacity: 0.12;
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.6s cubic-bezier(0.2, 0, 0, 1), transform 0.6s cubic-bezier(0.2, 0, 0, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Subtle Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF9FD;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C5C6D0;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #757780;
+        }
+    </style>
+</head>
+<body class="font-sans bg-m3-surface text-m3-on-surface selection:bg-m3-primary-container selection:text-m3-on-primary-container overflow-x-hidden">
+
+    <!-- =========================================================
+         1. STICKY TOP NAVIGATION BAR (Material 3 Top App Bar)
+         ========================================================= -->
+    <header class="sticky top-0 z-40 bg-m3-surface/85 backdrop-blur-md border-b border-m3-outline-variant/60">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+            <!-- Brand Wordmark -->
+            <a href="#" class="flex items-center gap-3 group focus:outline-none">
+                <div class="w-10 h-10 rounded-full bg-m3-primary-container text-m3-on-primary-container flex items-center justify-center font-display font-extrabold text-sm tracking-tight group-hover:scale-105 transition-transform">
+                    AB
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-display font-bold text-lg leading-tight text-m3-on-surface">Ashish Bisht</span>
+                    <span class="font-mono text-[11px] text-m3-secondary tracking-tight">theashishbisht.github.io</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden md:flex items-center gap-1 bg-m3-surface-container-low p-1.5 rounded-full border border-m3-outline-variant/50" aria-label="Primary Navigation">
+                <a href="#impact" class="px-4 py-2 rounded-full text-sm font-medium text-m3-on-surface-variant hover:text-m3-on-surface hover:bg-m3-surface-container transition-colors">Impact</a>
+                <a href="#projects" class="px-4 py-2 rounded-full text-sm font-medium text-m3-on-surface-variant hover:text-m3-on-surface hover:bg-m3-surface-container transition-colors">Projects</a>
+            <!-- Desktop CTA Buttons -->
+            <div class="hidden sm:flex items-center gap-2.5">
+                <button onclick="openResumeModal()" class="m3-state-layer px-5 py-2.5 rounded-full bg-m3-secondary-container text-m3-on-secondary-container text-sm font-semibold flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                    Resume
+                </button>
+                <button onclick="openContactModal()" class="m3-state-layer px-5 py-2.5 rounded-full bg-m3-primary text-m3-on-primary text-sm font-semibold flex items-center gap-2">
+                    Contact / Hire Me
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </button>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-full bg-m3-surface-container text-m3-on-surface">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+        </div>
+
+        <!-- Responsive Mobile Dropdown Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-m3-surface-container-low border-t border-m3-outline-variant/60 px-4 py-4 space-y-2">
+            <a href="#impact" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-2xl text-sm font-medium text-m3-on-surface hover:bg-m3-surface-container">Impact &amp; Core Pillars</a>
+            <a href="#projects" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-2xl text-sm font-medium text-m3-on-surface hover:bg-m3-surface-container">Featured Projects</a>
+            <a href="#skills" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-2xl text-sm font-medium text-m3-on-surface hover:bg-m3-surface-container">Technical Skills</a>
+            <a href="#experience" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-2xl text-sm font-medium text-m3-on-surface hover:bg-m3-surface-container">Experience</a>
+            <div class="pt-2 flex flex-col gap-2">
+                <button onclick="toggleMobileMenu(); openResumeModal()" class="w-full py-3 rounded-full bg-m3-secondary-container text-m3-on-secondary-container text-sm font-semibold">View Resume Snapshot</button>
+                <button onclick="toggleMobileMenu(); openContactModal()" class="w-full py-3 rounded-full bg-m3-primary text-m3-on-primary text-sm font-semibold">Contact / Hire Me</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- =========================================================
+             2. HERO SECTION
+             ========================================================= -->
+        <section class="pt-12 pb-16 sm:pt-20 sm:pb-20">
+            <div class="max-w-4xl">
+                <!-- Status Pill Chip -->
+                <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-m3-tertiary-container text-m3-on-tertiary-container border border-m3-tertiary/15 mb-7">
+                    <span class="relative flex h-2.5 w-2.5">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-m3-tertiary opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-m3-tertiary"></span>
+                    </span>
+                    <span class="font-mono text-xs sm:text-sm font-medium tracking-tight">Senior Data Analyst at Naabhik Solutions LLP • Gujarat, India</span>
+                </div>
+
+                <!-- Display Headline -->
+                <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.5rem] leading-[1.12] tracking-tight text-m3-on-surface mb-6">
+                    Turning complex enterprise ERP &amp; financial data into <span class="text-m3-primary">trusted, automated insights.</span>
+                </h1>
+
+                <!-- Subheadline -->
+                <p class="text-lg sm:text-xl text-m3-on-surface-variant leading-relaxed max-w-3xl mb-9">
+                    Senior Data Analyst at Naabhik Solutions LLP specializing in <span class="font-semibold text-m3-on-surface">SAP Master Data Pricing, Data Quality &amp; Governance, SQL, Python, and Azure.</span>
+                </p>
+
+                <!-- Hero Action Buttons -->
+                <div class="flex flex-wrap items-center gap-3.5 mb-14">
+                    <a href="#projects" class="m3-state-layer px-7 py-3.5 rounded-full bg-m3-primary text-m3-on-primary font-semibold text-base inline-flex items-center gap-2.5">
+                        Explore Projects
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+                    </a>
+                    <button onclick="copyEmail()" class="m3-state-layer px-7 py-3.5 rounded-full bg-m3-primary-container text-m3-on-primary-container font-semibold text-base inline-flex items-center gap-2.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                        Copy Email / Connect
+                    </button>
+                    <a href="https://github.com/theashishbisht" target="_blank" rel="noopener noreferrer" class="m3-state-layer px-5 py-3.5 rounded-full border border-m3-outline-variant text-m3-on-surface font-medium text-sm inline-flex items-center gap-2 hover:bg-m3-surface-container-low">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                        GitHub
+                    </a>
+                </div>
+            </div>
+
+            <!-- 3-Column KPI Bento Strip -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 reveal">
+                <div class="rounded-m3-card bg-m3-surface-container-low p-6 border border-m3-outline-variant/50 flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-mono text-xs uppercase tracking-wider text-m3-secondary font-semibold">Enterprise ERP</span>
+                        <span class="w-9 h-9 rounded-full bg-m3-primary-container text-m3-on-primary-container flex items-center justify-center">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                        </span>
+                    </div>
+                    <div class="font-display font-extrabold text-2xl sm:text-3xl text-m3-on-surface mb-1">SAP Master Data Pricing</div>
+                    <p class="text-sm text-m3-on-surface-variant">Data Quality &amp; Governance</p>
+                </div>
+
+                <div class="rounded-m3-card bg-m3-surface-container-low p-6 border border-m3-outline-variant/50 flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-mono text-xs uppercase tracking-wider text-m3-secondary font-semibold">Cloud &amp; Data</span>
+                        <span class="w-9 h-9 rounded-full bg-m3-secondary-container text-m3-on-secondary-container flex items-center justify-center">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/></svg>
+                        </span>
+                    </div>
+                    <div class="font-display font-extrabold text-3xl text-m3-on-surface mb-1">SQL &amp; Python</div>
+                    <p class="text-sm text-m3-on-surface-variant">Azure, Databricks &amp; ETL</p>
+                </div>
+
+                <div class="rounded-m3-card bg-m3-surface-container-low p-6 border border-m3-outline-variant/50 flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-mono text-xs uppercase tracking-wider text-m3-secondary font-semibold">Delivery</span>
+                        <span class="w-9 h-9 rounded-full bg-m3-tertiary-container text-m3-on-tertiary-container flex items-center justify-center">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                        </span>
+                    </div>
+                    <div class="font-display font-extrabold text-3xl text-m3-on-surface mb-1">End-to-End</div>
+                    <p class="text-sm text-m3-on-surface-variant">Automated Reporting &amp; BI</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             3. CORE VALUE PILLARS (3-Card Material 3 Bento Grid)
+             ========================================================= -->
+        <section id="impact" class="py-14 scroll-mt-24">
+            <div class="mb-10 reveal">
+                <span class="font-mono text-xs font-semibold uppercase tracking-widest text-m3-primary">Core Value Pillars</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-m3-on-surface mt-2">Where Enterprise Rigor Meets Product Craft</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 reveal">
+                <!-- Card 1: Enterprise ERP -->
+                <article class="rounded-m3-card bg-m3-primary-container text-m3-on-primary-container p-7 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-m3-primary text-m3-on-primary flex items-center justify-center mb-6">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                        </div>
+                        <span class="font-mono text-xs uppercase tracking-wider opacity-75 font-semibold">01 / Enterprise ERP</span>
+                        <h3 class="font-display font-bold text-2xl mt-2 mb-3">SAP Master Data Pricing &amp; Governance</h3>
+                        <p class="text-sm sm:text-base leading-relaxed opacity-90">
+                            Driving data quality frameworks, pricing master data integrity, and SAP Master Data Pricing / Datasphere / HANA governance across enterprise workflows.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-5 border-t border-m3-on-primary-container/15 flex flex-wrap gap-2">
+                        <span class="font-mono text-xs px-3 py-1 rounded-full bg-m3-surface/70 text-m3-on-primary-container">SAP Master Data Pricing</span>
+                        <span class="font-mono text-xs px-3 py-1 rounded-full bg-m3-surface/70 text-m3-on-primary-container">Data Governance</span>
+                        <span class="font-mono text-xs px-3 py-1 rounded-full bg-m3-surface/70 text-m3-on-primary-container">SAP HANA</span>
+                    </div>
+                </article>
+
+                <!-- Card 2: Cloud & Engineering -->
+                <article class="rounded-m3-card bg-m3-surface-container-low text-m3-on-surface p-7 sm:p-8 border border-m3-outline-variant/60 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-m3-secondary-container text-m3-on-secondary-container flex items-center justify-center mb-6">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/></svg>
+                        </div>
+                        <span class="font-mono text-xs uppercase tracking-wider text-m3-secondary font-semibold">02 / Cloud &amp; Engineering</span>
+                        <h3 class="font-display font-bold text-2xl mt-2 mb-3">Data Engineering &amp; Azure</h3>
+                        <p class="text-sm sm:text-base leading-relaxed text-m3-on-surface-variant">
+                            Building reliable SQL, Python, Azure, and Databricks pipelines for automated auditing, retail analytics, and scalable enterprise reporting.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-5 border-t border-m3-outline-variant/50 flex flex-wrap gap-2">
+                        <span class="font-mono text-xs px-3 py-1 rounded-full bg-m3-surface-container-high text-m3-on-surface">SQL / Python</span>
+                        <span class="font-mono text-xs px-3 py-1 rounded-full bg-m3-surface-container-high text-m3-on-surface">Azure</span>
+                        <span class="font-mono text-xs px-3 py-1 rounded-full bg-m3-surface-container-high text-m3-on-surface">Databricks</span>
+                    </div>
+                </article>
+
+                <!-- Card 3: Analytics & Craft -->
+                <article class="rounded-m3-card bg-m3-tertiary-container text-m3-on-tertiary-container p-7 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-m3-tertiary text-white flex items-center justify-center mb-6">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
+                        </div>
+                        <span class="font-mono text-xs uppercase tracking-wider opacity-75 font-semibold">03 / Analytics &amp; Craft</span>
+                        <h3 class="font-display font-bold text-2xl mt-2 mb-3">BI Dashboards &amp; Systems Builder</h3>
+                        <p class="text-sm sm:text-base leading-relaxed opacity-90">
+                            Transforming raw operational datasets into executive dashboards, interactive web tools, and polished Material 3 applications.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-5 border-t border-m3-on-tertiary-container/15 flex flex-wrap gap-2">
+                        <span class="font-mono text-xs px-3 py-1 rounded-full bg-m3-surface/70 text-m3-on-tertiary-container">Power BI</span>
+                        <span class="font-mono text-xs px-3 py-1 rounded-full bg-m3-surface/70 text-m3-on-tertiary-container">Interactive Web</span>
+                        <span class="font-mono text-xs px-3 py-1 rounded-full bg-m3-surface/70 text-m3-on-tertiary-container">Material 3</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             4. INTERACTIVE FEATURED PROJECTS SECTION
+             ========================================================= -->
+        <section id="projects" class="py-14 scroll-mt-24">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-9 reveal">
+                <div>
+                    <span class="font-mono text-xs font-semibold uppercase tracking-widest text-m3-primary">Selected Work</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-m3-on-surface mt-2">Featured Projects</h2>
+                </div>
+
+                <!-- Material 3 Filter Chips -->
+                <div id="filterChips" class="flex flex-wrap gap-2" role="group" aria-label="Filter projects by category">
+                    <button data-filter="all" class="filter-chip active px-4 py-2 rounded-full text-sm font-semibold transition-all flex items-center gap-1.5 bg-m3-secondary-container text-m3-on-secondary-container border border-transparent">
+                        <svg class="w-4 h-4 check-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        All (6)
+                    </button>
+                    <button data-filter="data-bi" class="filter-chip px-4 py-2 rounded-full text-sm font-medium transition-all flex items-center gap-1.5 bg-transparent text-m3-on-surface-variant border border-m3-outline-variant hover:bg-m3-surface-container-low">
+                        <svg class="w-4 h-4 check-icon hidden" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        Data &amp; BI
+                    </button>
+                    <button data-filter="enterprise-cloud" class="filter-chip px-4 py-2 rounded-full text-sm font-medium transition-all flex items-center gap-1.5 bg-transparent text-m3-on-surface-variant border border-m3-outline-variant hover:bg-m3-surface-container-low">
+                        <svg class="w-4 h-4 check-icon hidden" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        Enterprise &amp; Cloud
+                    </button>
+                    <button data-filter="mobile-hardware" class="filter-chip px-4 py-2 rounded-full text-sm font-medium transition-all flex items-center gap-1.5 bg-transparent text-m3-on-surface-variant border border-m3-outline-variant hover:bg-m3-surface-container-low">
+                        <svg class="w-4 h-4 check-icon hidden" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        Mobile &amp; Hardware
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dynamic Projects Grid -->
+            <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 reveal"></div>
+        </section>
+
+        <!-- =========================================================
+             5. TECHNICAL SKILLS MATRIX (2x2 Grid)
+             ========================================================= -->
+        <section id="skills" class="py-14 scroll-mt-24">
+            <div class="mb-9 reveal">
+                <span class="font-mono text-xs font-semibold uppercase tracking-widest text-m3-primary">Capabilities</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-m3-on-surface mt-2">Technical Skills Matrix</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 reveal">
+                <!-- Category 1: Enterprise ERP & Governance -->
+                <div class="rounded-m3-card bg-m3-surface-container-low p-7 border border-m3-outline-variant/50">
+                    <div class="flex items-center gap-3 mb-5">
+                        <span class="w-10 h-10 rounded-2xl bg-m3-primary-container text-m3-on-primary-container flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                        </span>
+                        <h3 class="font-display font-bold text-xl text-m3-on-surface">Enterprise ERP &amp; Governance</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="font-mono text-xs font-medium px-3.5 py-2 rounded-full bg-m3-surface-container-high text-m3-on-surface">SAP Master Data Pricing</span>
+                        <span class="font-mono text-xs font-medium px-3.5 py-2 rounded-full bg-m3-surface-container-high text-m3-on-surface">SAP Datasphere</span>
+                        <span class="font-mono text-xs font-medium px-3.5 py-2 rounded-full bg-m3-surface-container-high text-m3-on-surface">SAP HANA</span>
+                        <span class="font-mono text-xs font-medium px-3.5 py-2 rounded-full bg-m3-surface-container-high text-m3-on-surface">Data Quality &amp; Governance</span>
+                        <span class="font-mono text-xs font-medium px-3.5 py-2 rounded-full bg-m3-surface-container-high text-m3-on-surface">Master Data Management</span>
+                        <span class="font-mono text-xs font-medium px-3.5 py-2 rounded-full bg-m3-surface-container-high text-m3-on-surface">Financial Auditing</span>
+                    </div>
+                </div>
+
+                <!-- Category 2: Data Engineering & Cloud -->
+                <div class="rounded-m3-card bg-m3-surface-container-low p-7 border border-m3-outline-variant/50">
+                    <div class="flex items-center gap-3 mb-5">
+                        <span class="w-10 h-10 rounded-2xl bg-m3-secondary-container text-m3-on-secondary-container flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/></svg>
+                        </span>
+                        <h3 class="font-display font-bold text-xl text-m3-on-surface">Data Engineering &amp; Cloud</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="font-mono text-xs font-medium px-3.5 py-2 rounded-full bg-m3-surface-container-high text-m3-on-surface">SQL</span>
+                        <span class="font-mono text-xs font-medium px-3.5 py-2 rounded-full bg-m3-surface-container-high text-m3-on-surface">Python</span>
+                        <span class="font-mono text-xs font-medium px-3.5 py-2 rounded-full bg-m3-surface-container-high text-m3-on-surface">Microsoft Azure</span>
+                        <span class="font-mono text-xs font-medium px-3.5 py-2 rounded-full bg-m3-surface-container-high text-m3-on-surface">Databricks</span>
+                        <span class="font-mono text-xs font-medium px-3.5 py-2 rounded-full bg-m3-surface-container-high text-m3-on-surface">Apache Kafka</span>
+                        <span class="font-mono text-xs font-medium px-3.5 py-2 rounded-full bg-m3-surface-container-high text-m3-on-surface">PySpark</span>
+                        <span class="font-mono text-xs font-medium px-3.5 py-2 rounded-full bg-m3-surface-container-high text-m3-on-surface">LangChain / FAISS</span>
+                        <span class="font-mono text-xs font-medium px-3.5 py-2 rounded-full bg-m3-surface-container-high text-m3-on-surface">ETL Pipelines</span>
+                    </div>
+                </div>
+
+                <!-- Category 3: BI & Analytics -->
+                <div class="rounded-m3-card bg-m3-surface-container-low p-7 border border-m3-outline-variant/50">
+                    <div class="flex items-center gap-3 mb-5">
+                        <span class="w-10 h-10 rounded-2xl bg-m3-tertiary-container text-m3-on-tertiary-container flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                        </span>
+                        <h3 class="font-display font-bold text-xl text-m3-on-surface">BI &amp; Analytics</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="font-mono text-xs font-medium px-3.5 py-2 rounded-full bg-m3-surface-container-high text-m3-on-surface">Power BI</span>
+                        <span class="font-mono text-xs font-medium px-3.5 py-2 rounded-full bg-m3-surface-container-high text-m3-on-surface">Executive Dashboards</span>
+                        <span class="font-mono text-xs font-medium px-3.5 py-2 rounded-full bg-m3-surface-container-high text-m3-on-surface">Retail &amp; Credit Analytics</span>
+                        <span class="font-mono text-xs font-medium px-3.5 py-2 rounded-full bg-m3-surface-container-high text-m3-on-surface">KPI Modeling</span>
+                        <span class="font-mono text-xs font-medium px-3.5 py-2 rounded-full bg-m3-surface-container-high text-m3-on-surface">Automated Reporting</span>
+                    </div>
+                </div>
+
+                <!-- Category 4: Engineering & UI/UX -->
+                <div class="rounded-m3-card bg-m3-surface-container-low p-7 border border-m3-outline-variant/50">
+                    <div class="flex items-center gap-3 mb-5">
+                        <span class="w-10 h-10 rounded-2xl bg-m3-primary-container text-m3-on-primary-container flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+                        </span>
+                        <h3 class="font-display font-bold text-xl text-m3-on-surface">Engineering &amp; UI/UX</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="font-mono text-xs font-medium px-3.5 py-2 rounded-full bg-m3-surface-container-high text-m3-on-surface">Git &amp; GitHub</span>
+                        <span class="font-mono text-xs font-medium px-3.5 py-2 rounded-full bg-m3-surface-container-high text-m3-on-surface">HTML / CSS / JS</span>
+                        <span class="font-mono text-xs font-medium px-3.5 py-2 rounded-full bg-m3-surface-container-high text-m3-on-surface">Material 3 (Material You)</span>
+                        <span class="font-mono text-xs font-medium px-3.5 py-2 rounded-full bg-m3-surface-container-high text-m3-on-surface">Kotlin / Android</span>
+                        <span class="font-mono text-xs font-medium px-3.5 py-2 rounded-full bg-m3-surface-container-high text-m3-on-surface">MapLibre / GPX</span>
+                        <span class="font-mono text-xs font-medium px-3.5 py-2 rounded-full bg-m3-surface-container-high text-m3-on-surface">Hardware Prototyping</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             6. EXPERIENCE & MILESTONES TIMELINE
+             ========================================================= -->
+        <section id="experience" class="py-14 scroll-mt-24">
+            <div class="mb-9 reveal">
+                <span class="font-mono text-xs font-semibold uppercase tracking-widest text-m3-primary">Career Track</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-m3-on-surface mt-2">Experience &amp; Milestones</h2>
+            </div>
+
+            <div class="rounded-m3-card bg-m3-surface-container-low p-7 sm:p-10 border border-m3-outline-variant/60 reveal">
+                <div class="relative pl-7 sm:pl-9 border-l-2 border-m3-primary/30 space-y-10">
+                    <!-- Role 1 -->
+                    <div class="relative">
+                        <span class="absolute -left-[35px] sm:-left-[43px] top-1 w-4 h-4 rounded-full bg-m3-primary ring-4 ring-m3-primary-container"></span>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                            <div>
+                                <h3 class="font-display font-bold text-xl sm:text-2xl text-m3-on-surface">Senior Data Analyst</h3>
+                                <p class="text-m3-primary font-semibold text-base">Naabhik Solutions LLP</p>
+                            </div>
+                            <span class="font-mono text-xs font-semibold px-3.5 py-1.5 rounded-full bg-m3-primary-container text-m3-on-primary-container w-fit">
+                                Present
+                            </span>
+                        </div>
+                        <ul class="space-y-3 text-sm sm:text-base text-m3-on-surface-variant leading-relaxed mt-4">
+                            <li class="flex items-start gap-3">
+                                <span class="mt-2 w-1.5 h-1.5 rounded-full bg-m3-primary shrink-0"></span>
+                                <span><strong class="text-m3-on-surface">SAP Master Data Pricing &amp; Governance:</strong> Establishing enterprise data quality rules, pricing master data controls, and audit-ready governance across SAP Master Data Pricing, Datasphere, and HANA environments.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="mt-2 w-1.5 h-1.5 rounded-full bg-m3-primary shrink-0"></span>
+                                <span><strong class="text-m3-on-surface">Cloud &amp; SQL/Python Automation on Azure:</strong> Engineering automated validation scripts and scalable ETL workflows using SQL, Python, Microsoft Azure, and Databricks to eliminate manual reconciliation.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="mt-2 w-1.5 h-1.5 rounded-full bg-m3-primary shrink-0"></span>
+                                <span><strong class="text-m3-on-surface">Executive Reporting &amp; Data Quality:</strong> Delivering reliable BI dashboards and anomaly-detection metrics that empower leadership with high-confidence operational and financial visibility.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Role 2 -->
+                    <div class="relative">
+                        <span class="absolute -left-[35px] sm:-left-[43px] top-1 w-4 h-4 rounded-full bg-m3-secondary ring-4 ring-m3-secondary-container"></span>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                            <div>
+                                <h3 class="font-display font-bold text-lg sm:text-xl text-m3-on-surface">Independent Data, Mobile &amp; Hardware R&amp;D</h3>
+                                <p class="text-m3-secondary font-medium text-sm">Open Source &amp; Personal Labs</p>
+                            </div>
+                            <span class="font-mono text-xs font-semibold px-3.5 py-1.5 rounded-full bg-m3-surface-container-high text-m3-on-surface-variant w-fit">
+                                Ongoing
+                            </span>
+                        </div>
+                        <p class="text-sm sm:text-base text-m3-on-surface-variant leading-relaxed mt-2">
+                            Building open-source BI dashboards (credit risk, retail, and SQL analytics), developing the TripGator Android app with Kotlin and MapLibre, and engineering the KB68 custom mechanical keyboard.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             7. RECRUITER FOOTER CTA CARD
+             ========================================================= -->
+        <section class="py-12 pb-20">
+            <div class="rounded-m3-card bg-m3-primary-container text-m3-on-primary-container p-8 sm:p-12 text-center reveal">
+                <span class="font-mono text-xs font-semibold uppercase tracking-widest opacity-80">Let's Build Together</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl mt-3 mb-4">Looking for a Senior Data Analyst or ERP Data Specialist?</h2>
+                <p class="text-base sm:text-lg opacity-90 max-w-2xl mx-auto mb-8">
+                    I combine SAP Master Data Pricing &amp; data governance discipline with hands-on SQL, Python, Azure, and BI engineering. Reach out for collaborations, consulting, or leadership opportunities.
+                </p>
+
+                <div class="flex flex-wrap items-center justify-center gap-3.5">
+                    <button onclick="openContactModal()" class="m3-state-layer px-7 py-3.5 rounded-full bg-m3-primary text-m3-on-primary font-semibold text-base inline-flex items-center gap-2">
+                        Send a Message
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                    </button>
+                    <button onclick="copyEmail()" class="m3-state-layer px-7 py-3.5 rounded-full bg-m3-surface text-m3-on-surface font-semibold text-base inline-flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                        Copy Email
+                    </button>
+                    <a href="https://github.com/theashishbisht" target="_blank" rel="noopener noreferrer" class="m3-state-layer px-6 py-3.5 rounded-full border border-m3-on-primary-container/25 text-m3-on-primary-container font-semibold text-base inline-flex items-center gap-2">
+                        GitHub Profile
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="border-t border-m3-outline-variant/60 bg-m3-surface-container-low py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-m3-on-surface-variant">
+            <p>&copy; <span id="year"></span> Ashish Bisht. Crafted with Material 3 Light Tokens.</p>
+            <div class="flex items-center gap-5 font-mono text-xs">
+                <a href="https://theashishbisht.github.io/" target="_blank" rel="noopener noreferrer" class="hover:text-m3-primary transition-colors">theashishbisht.github.io</a>
+                <a href="https://github.com/theashishbisht" target="_blank" rel="noopener noreferrer" class="hover:text-m3-primary transition-colors">GitHub</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         MODAL 3: RESUME SNAPSHOT (Material 3 Dialog)
+         ========================================================= -->
+    <div id="resumeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-m3-on-surface/40 backdrop-blur-sm" onclick="closeModalOnBackdrop(event, 'resumeModal')">
+        <div class="bg-m3-surface rounded-m3-card max-w-xl w-full p-6 sm:p-8 border border-m3-outline-variant/60">
+            <div class="flex items-start justify-between gap-4 mb-4">
+                <div>
+                    <span class="font-mono text-xs font-semibold uppercase tracking-wider text-m3-tertiary">Executive Summary</span>
+                    <h3 class="font-display font-bold text-2xl text-m3-on-surface mt-1">Ashish Bisht — Resume Snapshot</h3>
+                </div>
+                <button onclick="closeModal('resumeModal')" aria-label="Close modal" class="p-2 rounded-full bg-m3-surface-container text-m3-on-surface hover:bg-m3-surface-container-high">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div class="space-y-4 text-sm text-m3-on-surface-variant">
+                <div class="p-4 rounded-2xl bg-m3-surface-container-low border border-m3-outline-variant/50">
+                    <p class="font-semibold text-m3-on-surface">Current Role</p>
+                    <p>Senior Data Analyst at Naabhik Solutions LLP • Gujarat, India</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-m3-surface-container-low border border-m3-outline-variant/50">
+                    <p class="font-semibold text-m3-on-surface">Core Stack</p>
+                    <p>SAP Master Data Pricing, Data Quality &amp; Governance, SQL, Python, Microsoft Azure, PySpark, LangChain / FAISS, Power BI, and Kotlin / Android.</p>
+                </div>
+            </div>
+            <div class="mt-6 flex justify-end gap-3">
+                <button onclick="closeModal('resumeModal')" class="px-5 py-2.5 rounded-full text-sm font-semibold text-m3-on-surface-variant hover:bg-m3-surface-container">Close</button>
+                <a href="https://theashishbisht.github.io/" target="_blank" rel="noopener noreferrer" class="m3-state-layer px-6 py-2.5 rounded-full bg-m3-primary text-m3-on-primary text-sm font-semibold">Visit Full Portfolio</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MATERIAL 3 SNACKBAR (Toast Notification)
+         ========================================================= -->
+    <div id="snackbar" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3.5 rounded-2xl bg-m3-on-surface text-m3-surface text-sm font-medium flex items-center gap-3 shadow-lg opacity-0 pointer-events-none translate-y-4 transition-all duration-300">
+        <svg class="w-5 h-5 text-m3-primary-container shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span id="snackbarText">Copied to clipboard</span>
+    </div>
+
+    <!-- =========================================================
+         APPLICATION JAVASCRIPT
+         ========================================================= -->
+    <script>
+        // Set dynamic footer year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Featured Projects Catalog (6 Projects)
+        const projects = [
+            {
+                id: 'dq-governance-suite',
+                title: 'Enterprise Data Quality & Governance Suite',
+                category: 'enterprise-cloud',
+                categoryLabel: 'Enterprise & Cloud',
+                badgeClass: 'bg-m3-primary-container text-m3-on-primary-container',
+                summary: 'Automated SAP Master Data Pricing & master data validation framework built with SQL, Python, and Azure to ensure audit-ready reporting.',
+                tags: ['SAP Master Data Pricing', 'SQL', 'Python', 'Azure'],
+                highlights: [
+                    'Automates cross-table pricing and master data reconciliation rules across SAP Master Data Pricing extracts.',
+                    'Flags schema drift, duplicate keys, and threshold anomalies prior to executive reporting.',
+                    'Streamlines audit traceability with reproducible Python & Azure validation logs.'
+                ],
+                link: 'https://github.com/theashishbisht'
+            },
+            {
+                id: 'lending-club-credit',
+                title: 'Lending Club Credit Risk Analysis',
+                category: 'data-bi',
+                categoryLabel: 'Data & BI',
+                badgeClass: 'bg-m3-secondary-container text-m3-on-secondary-container',
+                summary: 'Exploratory and predictive credit risk analytics identifying default drivers across loan portfolios using Python and SQL.',
+                tags: ['Python', 'SQL', 'Credit Analytics', 'Risk Modeling'],
+                highlights: [
+                    'Analyzed borrower debt-to-income ratios, loan grades, and repayment histories to surface high-risk cohorts.',
+                    'Engineered clean SQL and Pandas feature pipelines for portfolio segmentation.',
+                    'Delivered actionable lending policy insights to reduce expected charge-off rates.'
+                ],
+                link: 'https://github.com/theashishbisht'
+            },
+            {
+                id: 'madhav-pizza-bi',
+                title: 'Madhav Store & Pizza Sales Dashboards',
+                category: 'data-bi',
+                categoryLabel: 'Data & BI',
+                badgeClass: 'bg-m3-secondary-container text-m3-on-secondary-container',
+                summary: 'Interactive executive BI dashboards tracking revenue KPIs, regional sales trends, and product profitability.',
+                tags: ['Power BI', 'KPI Modeling', 'Retail Analytics', 'DAX'],
+                highlights: [
+                    'Built drill-down executive views for daily/monthly revenue, average order value, and category margins.',
+                    'Highlighted peak ordering hours and underperforming SKUs to guide inventory and promotions.',
+                    'Designed clean visual hierarchies for rapid stakeholder decision-making.'
+                ],
+                link: 'https://github.com/theashishbisht'
+            },
+            {
+                id: 'music-store-sql',
+                title: 'Digital Music Store SQL Analysis',
+                category: 'data-bi',
+                categoryLabel: 'Data & BI',
+                badgeClass: 'bg-m3-secondary-container text-m3-on-secondary-container',
+                summary: 'Complex relational SQL analysis uncovering customer spending cohorts, top genres, and artist performance metrics.',
+                tags: ['SQL', 'Window Functions', 'CTEs', 'Data Analysis'],
+                highlights: [
+                    'Used multi-table joins, CTEs, and window functions to rank top-spending customers by country.',
+                    'Identified genre popularity trends and revenue concentration across regional markets.',
+                    'Structured modular, well-documented SQL queries for repeatable business reporting.'
+                ],
+                link: 'https://github.com/theashishbisht'
+            },
+            {
+                id: 'tripgator',
+                title: 'TripGator',
+                category: 'mobile-hardware',
+                categoryLabel: 'Mobile & Hardware',
+                badgeClass: 'bg-m3-tertiary-container text-m3-on-tertiary-container',
+                summary: 'Kotlin / Android riding and travel planner featuring MapLibre vector maps, GPX route parsing, cockpit overlays, and Material 3 themes.',
+                tags: ['Kotlin', 'Android', 'MapLibre', 'GPX Parsing', 'Material 3'],
+                highlights: [
+                    'Custom GPX route parser and real-time cockpit HUD overlay tailored for riders.',
+                    'Integrated MapLibre for smooth, offline-friendly vector map rendering.',
+                    'Crafted with Material 3 dynamic theming and clean mobile-first ergonomics.'
+                ],
+                link: 'https://github.com/theashishbisht'
+            },
+            {
+                id: 'kb68-keyboard',
+                title: 'KB68 Custom Mechanical Keyboard',
+                category: 'mobile-hardware',
+                categoryLabel: 'Mobile & Hardware',
+                badgeClass: 'bg-m3-tertiary-container text-m3-on-tertiary-container',
+                summary: 'Custom 65%/75% Bluetooth multi-connectivity mechanical keyboard design, BOM planning, and GitHub Pages showcase.',
+                tags: ['Hardware Design', 'Bluetooth', 'BOM Planning', 'GitHub Pages'],
+                highlights: [
+                    'Engineered a compact 65%/75% layout balancing desk ergonomics with full navigation utility.',
+                    'Authored a complete Bill of Materials (BOM) covering PCB, wireless MCU, switches, and acoustics.',
+                    'Published an interactive product showcase site on GitHub Pages.'
+                ],
+                link: 'https://github.com/theashishbisht'
+            }
+        ];
+
+        // Render Projects Grid based on active filter
+        function renderProjects(filter = 'all') {
+            const grid = document.getElementById('projectsGrid');
+            const filtered = filter === 'all' ? projects : projects.filter(p => p.category === filter);
+
+            grid.innerHTML = filtered.map(project => `
+                <article class="rounded-m3-card bg-m3-surface-container-low p-6 sm:p-7 border border-m3-outline-variant/60 flex flex-col justify-between hover:bg-m3-surface-container transition-colors">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="font-mono text-xs font-semibold px-3 py-1 rounded-full ${project.badgeClass}">
+                                ${project.categoryLabel}
+                            </span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-m3-on-surface mb-2.5 leading-snug">
+                            ${project.title}
+                        </h3>
+                        <p class="text-sm text-m3-on-surface-variant leading-relaxed mb-5">
+                            ${project.summary}
+                        </p>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap gap-1.5 mb-6">
+                            ${project.tags.slice(0, 4).map(tag => `
+                                <span class="font-mono text-[11px] px-2.5 py-1 rounded-full bg-m3-surface-container-high text-m3-on-surface-variant">
+                                    ${tag}
+                                </span>
+                            `).join('')}
+                        </div>
+                        <button onclick="openProjectModal('${project.id}')" class="m3-state-layer w-full py-2.5 px-4 rounded-full bg-m3-surface border border-m3-outline-variant text-m3-primary font-semibold text-sm flex items-center justify-center gap-2">
+                            View Details
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // Filter Chip Event Listeners
+        document.querySelectorAll('.filter-chip').forEach(chip => {
+            chip.addEventListener('click', () => {
+                document.querySelectorAll('.filter-chip').forEach(c => {
+                    c.classList.remove('active', 'bg-m3-secondary-container', 'text-m3-on-secondary-container', 'border-transparent', 'font-semibold');
+                    c.classList.add('bg-transparent', 'text-m3-on-surface-variant', 'border-m3-outline-variant', 'font-medium');
+                    c.querySelector('.check-icon').classList.add('hidden');
+                });
+
+                chip.classList.add('active', 'bg-m3-secondary-container', 'text-m3-on-secondary-container', 'border-transparent', 'font-semibold');
+                chip.classList.remove('bg-transparent', 'text-m3-on-surface-variant', 'border-m3-outline-variant', 'font-medium');
+                chip.querySelector('.check-icon').classList.remove('hidden');
+
+                renderProjects(chip.dataset.filter);
+            });
+        });
+
+        // Open Project Detail Modal
+        function openProjectModal(projectId) {
+            const project = projects.find(p => p.id === projectId);
+            if (!project) return;
+
+            document.getElementById('modalCategory').textContent = project.categoryLabel;
+            document.getElementById('modalTitle').textContent = project.title;
+            document.getElementById('modalSummary').textContent = project.summary;
+            document.getElementById('modalLink').href = project.link;
+
+            document.getElementById('modalHighlights').innerHTML = project.highlights.map(item => `
+                <li class="flex items-start gap-2.5">
+                    <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-m3-primary shrink-0"></span>
+                    <span>${item}</span>
+                </li>
+            `).join('');
+
+            document.getElementById('modalTags').innerHTML = project.tags.map(tag => `
+                <span class="font-mono text-xs px-3 py-1.5 rounded-full bg-m3-surface-container-high text-m3-on-surface">
+                    ${tag}
+                </span>
+            `).join('');
+
+            openModal('projectModal');
+        }
+
+        // Modal Utilities
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function closeModalOnBackdrop(event, id) {
+            if (event.target.id === id) {
+                closeModal(id);
+            }
+        }
+
+        function openContactModal() {
+            openModal('contactModal');
+        }
+
+        function openResumeModal() {
+            openModal('resumeModal');
+        }
+
+        // Handle Contact Form Submit (Shows M3 Snackbar)
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            closeModal('contactModal');
+            document.getElementById('contactForm').reset();
+            showSnackbar('Message prepared! Thanks for reaching out to Ashish.');
+        }
+
+        // Copy Email with execCommand fallback for iframe compatibility
+        function copyEmail() {
+            const email = 'theashishbisht@gmail.com';
+            try {
+                const tempInput = document.createElement('input');
+                tempInput.value = email;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                showSnackbar('Email copied: ' + email);
+            } catch (err) {
+                showSnackbar('Email: ' + email);
+            }
+        }
+
+        // Material 3 Snackbar Controller
+        let snackbarTimeout;
+        function showSnackbar(message) {
+            const sb = document.getElementById('snackbar');
+            document.getElementById('snackbarText').textContent = message;
+            sb.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+            sb.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(snackbarTimeout);
+            snackbarTimeout = setTimeout(() => {
+                sb.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+                sb.classList.remove('opacity-100', 'translate-y-0');
+            }, 3200);
+        }
+
+        // Escape Key Closes Active Modals
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                ['projectModal', 'contactModal', 'resumeModal'].forEach(closeModal);
+            }
+        });
+
+        // Scroll Reveal IntersectionObserver
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Initial Projects Render
+        renderProjects('all');
+    </script>
+</body>
 </html>
