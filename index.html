@@ -148,6 +148,10 @@
             <nav class="hidden md:flex items-center gap-1 bg-m3-surface-container-low p-1.5 rounded-full border border-m3-outline-variant/50" aria-label="Primary Navigation">
                 <a href="#impact" class="px-4 py-2 rounded-full text-sm font-medium text-m3-on-surface-variant hover:text-m3-on-surface hover:bg-m3-surface-container transition-colors">Impact</a>
                 <a href="#projects" class="px-4 py-2 rounded-full text-sm font-medium text-m3-on-surface-variant hover:text-m3-on-surface hover:bg-m3-surface-container transition-colors">Projects</a>
+                <a href="#skills" class="px-4 py-2 rounded-full text-sm font-medium text-m3-on-surface-variant hover:text-m3-on-surface hover:bg-m3-surface-container transition-colors">Skills</a>
+                <a href="#experience" class="px-4 py-2 rounded-full text-sm font-medium text-m3-on-surface-variant hover:text-m3-on-surface hover:bg-m3-surface-container transition-colors">Experience</a>
+            </nav>
+
             <!-- Desktop CTA Buttons -->
             <div class="hidden sm:flex items-center gap-2.5">
                 <button onclick="openResumeModal()" class="m3-state-layer px-5 py-2.5 rounded-full bg-m3-secondary-container text-m3-on-secondary-container text-sm font-semibold flex items-center gap-2">
@@ -342,25 +346,33 @@
                 <div id="filterChips" class="flex flex-wrap gap-2" role="group" aria-label="Filter projects by category">
                     <button data-filter="all" class="filter-chip active px-4 py-2 rounded-full text-sm font-semibold transition-all flex items-center gap-1.5 bg-m3-secondary-container text-m3-on-secondary-container border border-transparent">
                         <svg class="w-4 h-4 check-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                        All (6)
+                        <span data-label>All</span>
                     </button>
                     <button data-filter="data-bi" class="filter-chip px-4 py-2 rounded-full text-sm font-medium transition-all flex items-center gap-1.5 bg-transparent text-m3-on-surface-variant border border-m3-outline-variant hover:bg-m3-surface-container-low">
                         <svg class="w-4 h-4 check-icon hidden" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                        Data &amp; BI
+                        <span data-label>Data &amp; BI</span>
                     </button>
                     <button data-filter="enterprise-cloud" class="filter-chip px-4 py-2 rounded-full text-sm font-medium transition-all flex items-center gap-1.5 bg-transparent text-m3-on-surface-variant border border-m3-outline-variant hover:bg-m3-surface-container-low">
                         <svg class="w-4 h-4 check-icon hidden" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                        Enterprise &amp; Cloud
+                        <span data-label>Enterprise &amp; Cloud</span>
                     </button>
                     <button data-filter="mobile-hardware" class="filter-chip px-4 py-2 rounded-full text-sm font-medium transition-all flex items-center gap-1.5 bg-transparent text-m3-on-surface-variant border border-m3-outline-variant hover:bg-m3-surface-container-low">
                         <svg class="w-4 h-4 check-icon hidden" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                        Mobile &amp; Hardware
+                        <span data-label>Mobile &amp; Hardware</span>
                     </button>
                 </div>
             </div>
 
-            <!-- Dynamic Projects Grid -->
-            <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 reveal"></div>
+            <p class="text-sm text-m3-on-surface-variant -mt-4 mb-8 max-w-2xl reveal">
+                Ranked by commit count on GitHub, so the projects I have invested the most in come first.
+                <span class="font-mono text-xs text-m3-secondary">Snapshot: Dec 2026.</span>
+            </p>
+
+            <!-- Most active (top 3, highlighted) -->
+            <div id="projectsFeatured" class="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-5"></div>
+
+            <!-- Remaining projects -->
+            <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
         </section>
 
         <!-- =========================================================
@@ -548,6 +560,67 @@
     </footer>
 
     <!-- =========================================================
+         MODAL 1: PROJECT DETAILS (Material 3 Dialog)
+         ========================================================= -->
+    <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-m3-on-surface/40 backdrop-blur-sm" onclick="closeModalOnBackdrop(event, 'projectModal')">
+        <div class="bg-m3-surface rounded-m3-card max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 border border-m3-outline-variant/60" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <div class="flex items-start justify-between gap-4 mb-4">
+                <div>
+                    <span id="modalCategory" class="font-mono text-xs font-semibold uppercase tracking-wider text-m3-tertiary"></span>
+                    <h3 id="modalTitle" class="font-display font-bold text-2xl text-m3-on-surface mt-1"></h3>
+                </div>
+                <button onclick="closeModal('projectModal')" aria-label="Close modal" class="p-2 rounded-full bg-m3-surface-container text-m3-on-surface hover:bg-m3-surface-container-high shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div id="modalCommits" class="mb-4"></div>
+            <p id="modalSummary" class="text-sm sm:text-base text-m3-on-surface-variant leading-relaxed mb-5"></p>
+            <ul id="modalHighlights" class="space-y-2.5 text-sm text-m3-on-surface-variant mb-5"></ul>
+            <div id="modalTags" class="flex flex-wrap gap-2 mb-7"></div>
+            <div class="flex flex-wrap justify-end gap-3">
+                <button onclick="closeModal('projectModal')" class="px-5 py-2.5 rounded-full text-sm font-semibold text-m3-on-surface-variant hover:bg-m3-surface-container">Close</button>
+                <a id="modalLive" href="#" target="_blank" rel="noopener noreferrer" class="hidden m3-state-layer px-6 py-2.5 rounded-full bg-m3-secondary-container text-m3-on-secondary-container text-sm font-semibold">Live Demo</a>
+                <a id="modalLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden m3-state-layer px-6 py-2.5 rounded-full bg-m3-primary text-m3-on-primary text-sm font-semibold">View on GitHub</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODAL 2: CONTACT (Material 3 Dialog)
+         ========================================================= -->
+    <div id="contactModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-m3-on-surface/40 backdrop-blur-sm" onclick="closeModalOnBackdrop(event, 'contactModal')">
+        <div class="bg-m3-surface rounded-m3-card max-w-lg w-full p-6 sm:p-8 border border-m3-outline-variant/60" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+            <div class="flex items-start justify-between gap-4 mb-5">
+                <div>
+                    <span class="font-mono text-xs font-semibold uppercase tracking-wider text-m3-tertiary">Get in touch</span>
+                    <h3 id="contactTitle" class="font-display font-bold text-2xl text-m3-on-surface mt-1">Send a message</h3>
+                </div>
+                <button onclick="closeModal('contactModal')" aria-label="Close modal" class="p-2 rounded-full bg-m3-surface-container text-m3-on-surface hover:bg-m3-surface-container-high shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <form id="contactForm" onsubmit="handleContactSubmit(event)" class="space-y-4">
+                <label class="block">
+                    <span class="text-sm font-semibold text-m3-on-surface">Your name</span>
+                    <input name="name" required class="mt-1.5 w-full px-4 py-3 rounded-m3-sm bg-m3-surface-container-low border border-m3-outline-variant text-sm focus:outline-none focus:border-m3-primary focus:ring-2 focus:ring-m3-primary/20">
+                </label>
+                <label class="block">
+                    <span class="text-sm font-semibold text-m3-on-surface">Your email</span>
+                    <input name="email" type="email" required class="mt-1.5 w-full px-4 py-3 rounded-m3-sm bg-m3-surface-container-low border border-m3-outline-variant text-sm focus:outline-none focus:border-m3-primary focus:ring-2 focus:ring-m3-primary/20">
+                </label>
+                <label class="block">
+                    <span class="text-sm font-semibold text-m3-on-surface">Message</span>
+                    <textarea name="message" rows="4" required class="mt-1.5 w-full px-4 py-3 rounded-m3-sm bg-m3-surface-container-low border border-m3-outline-variant text-sm focus:outline-none focus:border-m3-primary focus:ring-2 focus:ring-m3-primary/20"></textarea>
+                </label>
+                <div class="flex justify-end gap-3 pt-2">
+                    <button type="button" onclick="closeModal('contactModal')" class="px-5 py-2.5 rounded-full text-sm font-semibold text-m3-on-surface-variant hover:bg-m3-surface-container">Cancel</button>
+                    <button type="submit" class="m3-state-layer px-6 py-2.5 rounded-full bg-m3-primary text-m3-on-primary text-sm font-semibold">Send</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =========================================================
          MODAL 3: RESUME SNAPSHOT (Material 3 Dialog)
          ========================================================= -->
     <div id="resumeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-m3-on-surface/40 backdrop-blur-sm" onclick="closeModalOnBackdrop(event, 'resumeModal')">
@@ -593,136 +666,205 @@
         // Set dynamic footer year
         document.getElementById('year').textContent = new Date().getFullYear();
 
-        // Featured Projects Catalog (6 Projects)
+        // ---------------------------------------------------------
+        // Projects. Repo names are real; commit counts are a snapshot
+        // (Dec 2026). Update `commits` here whenever you like.
+        // `repo: null` = private / offline work with no public repo.
+        // ---------------------------------------------------------
+        const GH = 'https://github.com/theashishbisht/';
+        const BADGE = {
+            'data-bi': 'bg-m3-secondary-container text-m3-on-secondary-container',
+            'enterprise-cloud': 'bg-m3-primary-container text-m3-on-primary-container',
+            'mobile-hardware': 'bg-m3-tertiary-container text-m3-on-tertiary-container'
+        };
         const projects = [
             {
-                id: 'dq-governance-suite',
-                title: 'Enterprise Data Quality & Governance Suite',
-                category: 'enterprise-cloud',
-                categoryLabel: 'Enterprise & Cloud',
-                badgeClass: 'bg-m3-primary-container text-m3-on-primary-container',
-                summary: 'Automated SAP Master Data Pricing & master data validation framework built with SQL, Python, and Azure to ensure audit-ready reporting.',
-                tags: ['SAP Master Data Pricing', 'SQL', 'Python', 'Azure'],
+                id: 'retail-project', title: 'Retail Analytics Project', category: 'data-bi', categoryLabel: 'Data & BI',
+                repo: 'Retail-Project', commits: 43, live: null,
+                summary: 'Python-based retail data analysis project and my most actively developed repository.',
+                tags: ['Python', 'Retail Analytics', 'Data Analysis'],
                 highlights: [
-                    'Automates cross-table pricing and master data reconciliation rules across SAP Master Data Pricing extracts.',
-                    'Flags schema drift, duplicate keys, and threshold anomalies prior to executive reporting.',
-                    'Streamlines audit traceability with reproducible Python & Azure validation logs.'
-                ],
-                link: 'https://github.com/theashishbisht'
+                    'Most actively maintained repository, with the longest commit history.',
+                    'Python analysis workflow built around retail sales data.',
+                    'Full source and notebooks are available on GitHub.'
+                ]
             },
             {
-                id: 'lending-club-credit',
-                title: 'Lending Club Credit Risk Analysis',
-                category: 'data-bi',
-                categoryLabel: 'Data & BI',
-                badgeClass: 'bg-m3-secondary-container text-m3-on-secondary-container',
+                id: 'lending-club-credit', title: 'Lending Club Credit Risk Analysis', category: 'data-bi', categoryLabel: 'Data & BI',
+                repo: 'LendingClubProj', commits: 16, live: null,
                 summary: 'Exploratory and predictive credit risk analytics identifying default drivers across loan portfolios using Python and SQL.',
                 tags: ['Python', 'SQL', 'Credit Analytics', 'Risk Modeling'],
                 highlights: [
                     'Analyzed borrower debt-to-income ratios, loan grades, and repayment histories to surface high-risk cohorts.',
                     'Engineered clean SQL and Pandas feature pipelines for portfolio segmentation.',
                     'Delivered actionable lending policy insights to reduce expected charge-off rates.'
-                ],
-                link: 'https://github.com/theashishbisht'
+                ]
             },
             {
-                id: 'madhav-pizza-bi',
-                title: 'Madhav Store & Pizza Sales Dashboards',
-                category: 'data-bi',
-                categoryLabel: 'Data & BI',
-                badgeClass: 'bg-m3-secondary-container text-m3-on-secondary-container',
-                summary: 'Interactive executive BI dashboards tracking revenue KPIs, regional sales trends, and product profitability.',
+                id: 'madhav-store', title: 'Madhav Store Dashboard', category: 'data-bi', categoryLabel: 'Data & BI',
+                repo: 'Madhav_Store_Dashboard_Project', commits: 13, live: null,
+                summary: 'Interactive executive BI dashboard tracking revenue KPIs, regional sales trends, and product profitability.',
                 tags: ['Power BI', 'KPI Modeling', 'Retail Analytics', 'DAX'],
                 highlights: [
                     'Built drill-down executive views for daily/monthly revenue, average order value, and category margins.',
-                    'Highlighted peak ordering hours and underperforming SKUs to guide inventory and promotions.',
+                    'Highlighted underperforming SKUs to guide inventory and promotions.',
                     'Designed clean visual hierarchies for rapid stakeholder decision-making.'
-                ],
-                link: 'https://github.com/theashishbisht'
+                ]
             },
             {
-                id: 'music-store-sql',
-                title: 'Digital Music Store SQL Analysis',
-                category: 'data-bi',
-                categoryLabel: 'Data & BI',
-                badgeClass: 'bg-m3-secondary-container text-m3-on-secondary-container',
+                id: 'pizza-sales', title: 'Pizza Store Sales Dashboard', category: 'data-bi', categoryLabel: 'Data & BI',
+                repo: 'Pizza-Store-Sales-Dashboard', commits: 11, live: null,
+                summary: 'Sales dashboard covering revenue KPIs, ordering patterns, and best- and worst-performing products.',
+                tags: ['Power BI', 'KPI Modeling', 'DAX'],
+                highlights: [
+                    'Surfaced peak ordering hours and best-selling products.',
+                    'Tracked revenue and average order value over time.',
+                    'Built for fast, at-a-glance stakeholder decisions.'
+                ]
+            },
+            {
+                id: 'tripgator', title: 'TripGator', category: 'mobile-hardware', categoryLabel: 'Mobile & Hardware',
+                repo: 'TripGator-app', commits: 8, live: 'https://theashishbisht.github.io/TripGator-app/',
+                summary: 'Google Maps turn-by-turn navigation for the Royal Enfield Tripper Pod.',
+                tags: ['Navigation', 'Google Maps', 'Royal Enfield', 'Tripper Pod'],
+                highlights: [
+                    'Brings Google Maps turn-by-turn directions to the Royal Enfield Tripper Pod display.',
+                    'Live demo hosted on GitHub Pages.',
+                    'Built around real riding use rather than a generic maps clone.'
+                ]
+            },
+            {
+                id: 'hr-dashboard', title: 'HR Data Dashboard', category: 'data-bi', categoryLabel: 'Data & BI',
+                repo: 'HR-DATA-DASHBOARD', commits: 8, live: null,
+                summary: 'HR analytics dashboard for workforce metrics and attrition insights.',
+                tags: ['Dashboard', 'HR Analytics', 'BI'],
+                highlights: [
+                    'Workforce overview with headcount and attrition metrics.',
+                    'Designed for non-technical HR stakeholders.',
+                    'Source and files available on GitHub.'
+                ]
+            },
+            {
+                id: 'music-store-sql', title: 'Digital Music Store SQL Analysis', category: 'data-bi', categoryLabel: 'Data & BI',
+                repo: 'Digital-Music-Store-Analysis', commits: 5, live: null,
                 summary: 'Complex relational SQL analysis uncovering customer spending cohorts, top genres, and artist performance metrics.',
                 tags: ['SQL', 'Window Functions', 'CTEs', 'Data Analysis'],
                 highlights: [
                     'Used multi-table joins, CTEs, and window functions to rank top-spending customers by country.',
                     'Identified genre popularity trends and revenue concentration across regional markets.',
                     'Structured modular, well-documented SQL queries for repeatable business reporting.'
-                ],
-                link: 'https://github.com/theashishbisht'
+                ]
             },
             {
-                id: 'tripgator',
-                title: 'TripGator',
-                category: 'mobile-hardware',
-                categoryLabel: 'Mobile & Hardware',
-                badgeClass: 'bg-m3-tertiary-container text-m3-on-tertiary-container',
-                summary: 'Kotlin / Android riding and travel planner featuring MapLibre vector maps, GPX route parsing, cockpit overlays, and Material 3 themes.',
-                tags: ['Kotlin', 'Android', 'MapLibre', 'GPX Parsing', 'Material 3'],
+                id: 'finance-project', title: 'Finance Analytics Project', category: 'data-bi', categoryLabel: 'Data & BI',
+                repo: 'Finance-project', commits: 2, live: null,
+                summary: 'Python-based finance data analysis project.',
+                tags: ['Python', 'Finance', 'Data Analysis'],
                 highlights: [
-                    'Custom GPX route parser and real-time cockpit HUD overlay tailored for riders.',
-                    'Integrated MapLibre for smooth, offline-friendly vector map rendering.',
-                    'Crafted with Material 3 dynamic theming and clean mobile-first ergonomics.'
-                ],
-                link: 'https://github.com/theashishbisht'
+                    'Python analysis of financial data.',
+                    'Source available on GitHub.'
+                ]
             },
             {
-                id: 'kb68-keyboard',
-                title: 'KB68 Custom Mechanical Keyboard',
-                category: 'mobile-hardware',
-                categoryLabel: 'Mobile & Hardware',
-                badgeClass: 'bg-m3-tertiary-container text-m3-on-tertiary-container',
+                id: 'dq-governance-suite', title: 'Enterprise Data Quality & Governance Suite', category: 'enterprise-cloud', categoryLabel: 'Enterprise & Cloud',
+                repo: null, commits: null, live: null,
+                summary: 'Automated SAP Master Data Pricing & master data validation framework built with SQL, Python, and Azure to ensure audit-ready reporting.',
+                tags: ['SAP Master Data Pricing', 'SQL', 'Python', 'Azure'],
+                highlights: [
+                    'Automates cross-table pricing and master data reconciliation rules across SAP Master Data Pricing extracts.',
+                    'Flags schema drift, duplicate keys, and threshold anomalies prior to executive reporting.',
+                    'Streamlines audit traceability with reproducible Python & Azure validation logs.'
+                ]
+            },
+            {
+                id: 'kb68-keyboard', title: 'KB68 Custom Mechanical Keyboard', category: 'mobile-hardware', categoryLabel: 'Mobile & Hardware',
+                repo: null, commits: null, live: null,
                 summary: 'Custom 65%/75% Bluetooth multi-connectivity mechanical keyboard design, BOM planning, and GitHub Pages showcase.',
                 tags: ['Hardware Design', 'Bluetooth', 'BOM Planning', 'GitHub Pages'],
                 highlights: [
                     'Engineered a compact 65%/75% layout balancing desk ergonomics with full navigation utility.',
                     'Authored a complete Bill of Materials (BOM) covering PCB, wireless MCU, switches, and acoustics.',
                     'Published an interactive product showcase site on GitHub Pages.'
-                ],
-                link: 'https://github.com/theashishbisht'
+                ]
             }
-        ];
+        ].map(p => ({ ...p, badgeClass: BADGE[p.category], link: p.repo ? GH + p.repo : null }));
 
-        // Render Projects Grid based on active filter
-        function renderProjects(filter = 'all') {
-            const grid = document.getElementById('projectsGrid');
-            const filtered = filter === 'all' ? projects : projects.filter(p => p.category === filter);
+        // Most commits first; private/offline work (no commit count) goes last.
+        projects.sort((a, b) => (b.commits ?? -1) - (a.commits ?? -1));
 
-            grid.innerHTML = filtered.map(project => `
+        const ICON_COMMIT = '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path stroke-linecap="round" d="M3 12h6m6 0h6"/></svg>';
+        const ICON_GH = '<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>';
+        const ICON_EXT = '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>';
+
+        function commitBadge(p, big) {
+            if (p.commits == null) {
+                return `<span class="font-mono text-xs px-3 py-1 rounded-full bg-m3-surface-container-high text-m3-on-surface-variant">Private work</span>`;
+            }
+            return `<span class="font-mono ${big ? 'text-sm px-3.5 py-1.5' : 'text-xs px-3 py-1'} font-semibold rounded-full bg-m3-surface text-m3-on-surface border border-m3-outline-variant inline-flex items-center gap-1.5">${ICON_COMMIT}${p.commits} commits</span>`;
+        }
+
+        function projectLinks(p, compact) {
+            const btn = 'm3-state-layer py-2.5 px-4 rounded-full border border-m3-outline-variant text-sm font-semibold inline-flex items-center justify-center gap-2';
+            let out = `<button onclick="openProjectModal('${p.id}')" class="${btn} flex-1 bg-m3-surface text-m3-primary">Details</button>`;
+            if (p.live) out += `<a href="${p.live}" target="_blank" rel="noopener noreferrer" class="${btn} bg-m3-primary text-m3-on-primary border-transparent" aria-label="Live demo of ${p.title}">Live ${ICON_EXT}</a>`;
+            if (p.link) out += `<a href="${p.link}" target="_blank" rel="noopener noreferrer" class="${btn} bg-m3-surface text-m3-on-surface" aria-label="${p.title} on GitHub">${ICON_GH}${compact ? '' : ' Code'}</a>`;
+            return out;
+        }
+
+        function tagList(p, n) {
+            return p.tags.slice(0, n).map(tag => `<span class="font-mono text-[11px] px-2.5 py-1 rounded-full bg-m3-surface-container-high text-m3-on-surface-variant">${tag}</span>`).join('');
+        }
+
+        // Top-3 "most active" card: larger, tinted, ranked
+        function featuredCard(p, rank) {
+            return `
+                <article class="rounded-m3-card bg-m3-primary-container text-m3-on-primary-container p-7 flex flex-col justify-between ${rank === 1 ? 'ring-2 ring-m3-primary/40' : ''}">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-5">
+                            <span class="font-mono text-xs font-bold uppercase tracking-wider">#${rank} Most active</span>
+                            ${commitBadge(p, true)}
+                        </div>
+                        <h3 class="font-display font-bold text-2xl leading-snug mb-3">${p.title}</h3>
+                        <p class="text-sm sm:text-base leading-relaxed opacity-90 mb-5">${p.summary}</p>
+                        <div class="flex flex-wrap gap-1.5 mb-6">${tagList(p, 4)}</div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">${projectLinks(p, false)}</div>
+                </article>`;
+        }
+
+        function gridCard(p) {
+            return `
                 <article class="rounded-m3-card bg-m3-surface-container-low p-6 sm:p-7 border border-m3-outline-variant/60 flex flex-col justify-between hover:bg-m3-surface-container transition-colors">
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-4">
-                            <span class="font-mono text-xs font-semibold px-3 py-1 rounded-full ${project.badgeClass}">
-                                ${project.categoryLabel}
-                            </span>
+                            <span class="font-mono text-xs font-semibold px-3 py-1 rounded-full ${p.badgeClass}">${p.categoryLabel}</span>
+                            ${commitBadge(p, false)}
                         </div>
-                        <h3 class="font-display font-bold text-xl text-m3-on-surface mb-2.5 leading-snug">
-                            ${project.title}
-                        </h3>
-                        <p class="text-sm text-m3-on-surface-variant leading-relaxed mb-5">
-                            ${project.summary}
-                        </p>
+                        <h3 class="font-display font-bold text-xl text-m3-on-surface mb-2.5 leading-snug">${p.title}</h3>
+                        <p class="text-sm text-m3-on-surface-variant leading-relaxed mb-5">${p.summary}</p>
                     </div>
                     <div>
-                        <div class="flex flex-wrap gap-1.5 mb-6">
-                            ${project.tags.slice(0, 4).map(tag => `
-                                <span class="font-mono text-[11px] px-2.5 py-1 rounded-full bg-m3-surface-container-high text-m3-on-surface-variant">
-                                    ${tag}
-                                </span>
-                            `).join('')}
-                        </div>
-                        <button onclick="openProjectModal('${project.id}')" class="m3-state-layer w-full py-2.5 px-4 rounded-full bg-m3-surface border border-m3-outline-variant text-m3-primary font-semibold text-sm flex items-center justify-center gap-2">
-                            View Details
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-                        </button>
+                        <div class="flex flex-wrap gap-1.5 mb-6">${tagList(p, 4)}</div>
+                        <div class="flex flex-wrap gap-2">${projectLinks(p, true)}</div>
                     </div>
-                </article>
-            `).join('');
+                </article>`;
         }
+
+        // Render: top 3 by commits highlighted, the rest in the grid
+        function renderProjects(filter = 'all') {
+            const list = filter === 'all' ? projects : projects.filter(p => p.category === filter);
+            const top = list.filter(p => p.commits != null).slice(0, 3);
+            const rest = list.filter(p => !top.includes(p));
+            document.getElementById('projectsFeatured').innerHTML = top.map((p, i) => featuredCard(p, i + 1)).join('');
+            document.getElementById('projectsGrid').innerHTML = rest.map(gridCard).join('');
+        }
+
+        // Filter chip labels with live counts, e.g. "All (10)"
+        document.querySelectorAll('.filter-chip').forEach(chip => {
+            const f = chip.dataset.filter;
+            const n = f === 'all' ? projects.length : projects.filter(p => p.category === f).length;
+            chip.querySelector('[data-label]').textContent += ` (${n})`;
+        });
 
         // Filter Chip Event Listeners
         document.querySelectorAll('.filter-chip').forEach(chip => {
@@ -749,7 +891,15 @@
             document.getElementById('modalCategory').textContent = project.categoryLabel;
             document.getElementById('modalTitle').textContent = project.title;
             document.getElementById('modalSummary').textContent = project.summary;
-            document.getElementById('modalLink').href = project.link;
+            document.getElementById('modalCommits').innerHTML = commitBadge(project, false);
+
+            const gh = document.getElementById('modalLink');
+            gh.classList.toggle('hidden', !project.link);
+            if (project.link) gh.href = project.link;
+
+            const live = document.getElementById('modalLive');
+            live.classList.toggle('hidden', !project.live);
+            if (project.live) live.href = project.live;
 
             document.getElementById('modalHighlights').innerHTML = project.highlights.map(item => `
                 <li class="flex items-start gap-2.5">
@@ -759,9 +909,7 @@
             `).join('');
 
             document.getElementById('modalTags').innerHTML = project.tags.map(tag => `
-                <span class="font-mono text-xs px-3 py-1.5 rounded-full bg-m3-surface-container-high text-m3-on-surface">
-                    ${tag}
-                </span>
+                <span class="font-mono text-xs px-3 py-1.5 rounded-full bg-m3-surface-container-high text-m3-on-surface">${tag}</span>
             `).join('');
 
             openModal('projectModal');
@@ -796,27 +944,38 @@
             openModal('resumeModal');
         }
 
-        // Handle Contact Form Submit (Shows M3 Snackbar)
+        // Contact form: opens the visitor's mail app with the message pre-filled
+        // (this is a static site, so there is no server to post to).
+        const CONTACT_EMAIL = 'theashishbisht@gmail.com';
+
         function handleContactSubmit(event) {
             event.preventDefault();
+            const f = event.target;
+            const subject = encodeURIComponent('Portfolio enquiry from ' + f.name.value);
+            const body = encodeURIComponent(f.message.value + '\n\n' + f.name.value + ' (' + f.email.value + ')');
+            window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
             closeModal('contactModal');
-            document.getElementById('contactForm').reset();
-            showSnackbar('Message prepared! Thanks for reaching out to Ashish.');
+            f.reset();
+            showSnackbar('Opening your email app…');
         }
 
-        // Copy Email with execCommand fallback for iframe compatibility
+        // Copy Email (Clipboard API with execCommand fallback)
         function copyEmail() {
-            const email = 'theashishbisht@gmail.com';
+            const done = () => showSnackbar('Email copied: ' + CONTACT_EMAIL);
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(CONTACT_EMAIL).then(done, () => showSnackbar('Email: ' + CONTACT_EMAIL));
+                return;
+            }
             try {
-                const tempInput = document.createElement('input');
-                tempInput.value = email;
-                document.body.appendChild(tempInput);
-                tempInput.select();
+                const t = document.createElement('input');
+                t.value = CONTACT_EMAIL;
+                document.body.appendChild(t);
+                t.select();
                 document.execCommand('copy');
-                document.body.removeChild(tempInput);
-                showSnackbar('Email copied: ' + email);
+                document.body.removeChild(t);
+                done();
             } catch (err) {
-                showSnackbar('Email: ' + email);
+                showSnackbar('Email: ' + CONTACT_EMAIL);
             }
         }
 
